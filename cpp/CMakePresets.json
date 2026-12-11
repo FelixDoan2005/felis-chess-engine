@@ -42,9 +42,8 @@
         },
         {
             "name": "msvc",
-            "displayName": "MSVC (Visual Studio generator)",
-            "inherits": "base",
-            "generator": "Visual Studio 17 2022"
+            "displayName": "MSVC (newest Visual Studio installed)",
+            "inherits": "base"
         }
     ],
     "buildPresets": [
