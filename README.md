@@ -1,8 +1,11 @@
 # Felis: Chess Engine & GUI
 
 ![tests](https://github.com/FelixDoan2005/felis-chess-engine/actions/workflows/tests.yml/badge.svg)
+![cpp](https://github.com/FelixDoan2005/felis-chess-engine/actions/workflows/cpp.yml/badge.svg)
 
 A complete chess game with a built-in chess engine, written in Python with a Pygame GUI, plus a web version you can **[play online](https://felis-97966352715.europe-west2.run.app)**. The engine uses the same core techniques as real chess engines, runs as a standard **UCI engine** (on PyPy when available), and every change to it was measured with engine-vs-engine matches before being kept. **Rated about 2140 Elo against Stockfish with a 10-minute clock** (about 2080 online).
+
+> **Felis 2.0 is in progress:** the engine is being rewritten in modern C++20 in [`cpp/`](cpp/), built with CMake and tested with GoogleTest on GCC, Clang and MSVC, with sanitizers in CI. The Python engine described below is the current playable version, and all ratings on this page are for it.
 
 **Highlights**
 - Rated about 2140 Elo vs Stockfish (4,440 test games, 0 illegal moves)
@@ -156,7 +159,7 @@ Requires Python 3.11 (other recent versions should work).
 
 ```bash
 git clone https://github.com/FelixDoan2005/felis-chess-engine.git
-cd felis-chess-engine
+cd felis-chess-engine/python
 pip install -r requirements.txt
 python main.py
 ```
@@ -165,7 +168,7 @@ python main.py
 
 **For Engine vs Stockfish**, download [Stockfish](https://stockfishchess.org) and either put it on your PATH as `stockfish`, or set `STOCKFISH_PATH` to it.
 
-**To run the web version on your own computer:**
+**To run the web version on your own computer** (from the `python/` folder):
 
 ```bash
 pip install -r web/requirements.txt
@@ -176,11 +179,11 @@ Then open http://localhost:8000. Games are only saved when the server can reach 
 
 ## Running the tests
 
-The unit tests run automatically on every push with **GitHub Actions**.
+The unit tests run automatically on every push with **GitHub Actions**. From the `python/` folder:
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest                                   # 46 unit tests: rules, search, evaluation and UCI
+python -m pytest                                   # 48 unit tests: rules, search, evaluation and UCI
 python tests/matches/all_heuristics_test.py        # how much each heuristic adds (runs for hours, on all CPU cores)
 python tests/matches/simplification_test.py        # checks removing heuristics doesn't cost strength
 ```
@@ -207,23 +210,26 @@ python tests/matches/web_rating_test.py 3 15 10 book
 
 The same settings, plus the number of games played at once (`10`) before how the games start.
 
-Every result above is saved in `tests/results/`.
+Every result above is saved in `python/tests/results/`.
 
 ## Project structure
 
 ```
-main.py                       game loop and screens (talks to the engines through UCI)
-engine/uci.py                 the UCI engine program
-engine/ai.py                  search and evaluation
-engine/book.json              the opening book
-engine/build_book.py          builds the book from the Lichess openings list
-ui/chess_logic.py             board, move generation and rules
-ui/renderer.py                drawing the board and menus
-web/server.py                 FastAPI server: Felis's moves and game saving
-web/index.html                the web page (chessboard.js)
-Dockerfile                    the container that runs on Google Cloud Run
-.github/workflows/tests.yml   runs the unit tests on every push
-tests/                        unit tests (pytest)
-tests/matches/                engine-vs-engine and rating tests
-tests/results/                every test result (ratings in tests/results/ratings/local and web)
+python/                              the current Felis: Python engine, Pygame GUI and web app
+  main.py                            game loop and screens (talks to the engines through UCI)
+  engine/uci.py                      the UCI engine program
+  engine/ai.py                       search and evaluation
+  engine/book.json                   the opening book
+  engine/build_book.py               builds the book from the Lichess openings list
+  ui/chess_logic.py                  board, move generation and rules
+  ui/renderer.py                     drawing the board and menus
+  web/server.py                      FastAPI server: Felis's moves and game saving
+  web/index.html                     the web page (chessboard.js)
+  tests/                             unit tests (pytest)
+  tests/matches/                     engine-vs-engine and rating tests
+  tests/results/                     every test result (ratings in tests/results/ratings/local and web)
+cpp/                                 Felis 2.0: the C++20 engine rewrite (in progress)
+Dockerfile                           the container that runs on Google Cloud Run
+.github/workflows/tests.yml          runs the Python unit tests
+.github/workflows/cpp.yml            builds and tests the C++ engine (GCC, Clang, MSVC, sanitizers)
 ```
