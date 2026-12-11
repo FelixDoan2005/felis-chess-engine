@@ -1,7 +1,7 @@
 .git
 .vscode
 .claude
-tests
+python/tests
 __pycache__
 *.pyc
 *.jsonl

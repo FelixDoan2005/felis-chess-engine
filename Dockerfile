@@ -9,12 +9,13 @@ ENV PYPY_PATH=/opt/pypy3.11-v7.3.20-linux64/bin/pypy3
 WORKDIR /code
 
 
-COPY web/requirements.txt web/requirements.txt
+# the app lives in python/ in the repo; inside the image it stays at /code as before
+COPY python/web/requirements.txt web/requirements.txt
 RUN pip install --no-cache-dir -r web/requirements.txt
 
-COPY engine/ engine/
-COPY ui/ ui/
-COPY assets/images/pieces/ assets/images/pieces/
-COPY web/ web/
+COPY python/engine/ engine/
+COPY python/ui/ ui/
+COPY python/assets/images/pieces/ assets/images/pieces/
+COPY python/web/ web/
 
 CMD ["fastapi", "run", "web/server.py", "--port", "8080"]
