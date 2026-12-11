@@ -456,6 +456,7 @@ def is_legal_move(grid: Grid, colour: str, from_sq: Square, to_sq: Square, king_
 
         piece = grid[fr][fc]
         captured = grid[tr][tc]
+        captured_pawn = None
 
         if grid[fr][fc].split("_")[1] == "king":
             king_pos = (tr, tc)
@@ -463,10 +464,16 @@ def is_legal_move(grid: Grid, colour: str, from_sq: Square, to_sq: Square, king_
         grid[tr][tc] = piece
         grid[fr][fc] = None
 
-        result = not in_check(grid, colour, king_pos)
+        if piece.split("_")[1] == "pawn" and fc != tc and captured is None:
+            captured_pawn = grid[fr][tc]
+            grid[fr][tc] = None
 
+        result = not in_check(grid, colour, king_pos)
         grid[fr][fc] = piece
         grid[tr][tc] = captured
+
+        if captured_pawn is not None:
+            grid[fr][tc] = captured_pawn
 
         return result
 
