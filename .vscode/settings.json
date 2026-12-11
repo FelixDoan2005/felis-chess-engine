@@ -1,4 +1,8 @@
 {
     "python-envs.defaultEnvManager": "ms-python.python:system",
-    "python.analysis.extraPaths": ["tests/matches"]
+    "python.analysis.extraPaths": [
+        "python",
+        "python/tests/matches"
+    ],
+    "cmake.sourceDirectory": "C:/Users/phucd/gui-chess-engine/cpp"
 }

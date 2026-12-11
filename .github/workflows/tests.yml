@@ -1,13 +1,19 @@
 name: tests
 
+# only when the Python app (or this file) changes; cpp.yml covers the C++ engine
 on:
   push:
     branches: [main]
+    paths: ["python/**", ".github/workflows/tests.yml"]
   pull_request:
+    paths: ["python/**", ".github/workflows/tests.yml"]
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
