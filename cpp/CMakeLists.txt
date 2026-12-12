@@ -29,7 +29,7 @@ endif()
 add_library(felis_core STATIC
     src/version.cpp
 )
-target_include_directories(felis_core PUBLIC src)
+target_include_directories(felis_core PUBLIC include)  # #include "felis/..."
 target_compile_definitions(felis_core PRIVATE FELIS_VERSION="${PROJECT_VERSION}")
 target_link_libraries(felis_core PRIVATE felis_warnings)
 

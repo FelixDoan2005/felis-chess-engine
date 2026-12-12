@@ -11,4 +11,4 @@ Checks: >
   readability-implicit-bool-conversion,
   readability-redundant-*
 WarningsAsErrors: '*'
-HeaderFilterRegex: '.*/cpp/(src|tests)/.*'
+HeaderFilterRegex: '.*/cpp/(include|src|tests)/.*'

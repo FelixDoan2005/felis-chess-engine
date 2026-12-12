@@ -1,4 +1,4 @@
-#include "version.h"
+#include "felis/version.h"
 
 namespace felis {
 
