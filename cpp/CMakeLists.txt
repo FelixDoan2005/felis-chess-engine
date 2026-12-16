@@ -51,6 +51,8 @@ if(FELIS_BUILD_TESTS)
     enable_testing()
     add_executable(felis_tests
         tests/test_version.cpp
+        tests/test_types.cpp
+        tests/test_bitboard.cpp
     )
     target_link_libraries(felis_tests PRIVATE felis_core felis_warnings GTest::gtest_main)
 
