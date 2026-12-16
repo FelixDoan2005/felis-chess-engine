@@ -40,7 +40,7 @@ lint: configure
 	$(CLANG_TIDY) -p $(BUILD_DIR) $(TIDY_SOURCES)
 
 check: format-check test lint
-
+	@echo all checks passed
 # clean keeps the configuration (VS Code's IntelliSense reads it); distclean deletes everything
 clean:
 	cmake --build --preset $(PRESET) --target clean
