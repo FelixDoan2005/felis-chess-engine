@@ -1,14 +1,17 @@
 # bugprone-exception-escape is off: it flags main() because std::cout can in theory throw
+# performance-enum-size is off: our enums are int on purpose, since they are used in
+# arithmetic (rank * 8 + file) and 1-byte enums would need a cast in every sum
 Checks: >
   -*,
   bugprone-*,
   -bugprone-easily-swappable-parameters,
   -bugprone-exception-escape,
   performance-*,
+  -performance-enum-size,
   modernize-*,
   -modernize-use-trailing-return-type,
   readability-braces-around-statements,
   readability-implicit-bool-conversion,
   readability-redundant-*
 WarningsAsErrors: '*'
-HeaderFilterRegex: '.*/cpp/(src|tests)/.*'
+HeaderFilterRegex: '.*[/\\]cpp[/\\](include|src|tests)[/\\].*'  # / on Linux, \ on Windows

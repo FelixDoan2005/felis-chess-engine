@@ -29,7 +29,7 @@ endif()
 add_library(felis_core STATIC
     src/version.cpp
 )
-target_include_directories(felis_core PUBLIC src)
+target_include_directories(felis_core PUBLIC include)  # #include "felis/..."
 target_compile_definitions(felis_core PRIVATE FELIS_VERSION="${PROJECT_VERSION}")
 target_link_libraries(felis_core PRIVATE felis_warnings)
 
@@ -51,6 +51,8 @@ if(FELIS_BUILD_TESTS)
     enable_testing()
     add_executable(felis_tests
         tests/test_version.cpp
+        tests/test_types.cpp
+        tests/test_bitboard.cpp
     )
     target_link_libraries(felis_tests PRIVATE felis_core felis_warnings GTest::gtest_main)
 

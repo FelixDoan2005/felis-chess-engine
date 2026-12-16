@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include "version.h"
+#include "felis/version.h"
 
 int main() {
     std::cout << felis::engine_name() << ' ' << felis::engine_version() << '\n';

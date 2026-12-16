@@ -4,5 +4,9 @@
         "python",
         "python/tests/matches"
     ],
-    "cmake.sourceDirectory": "C:/Users/phucd/gui-chess-engine/cpp"
+    "cmake.sourceDirectory": "${workspaceFolder}/cpp",
+    "cmake.useCMakePresets": "always",
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/cpp/build/debug/compile_commands.json",
+    "C_Cpp.default.cppStandard": "c++20"
 }
